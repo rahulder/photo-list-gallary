@@ -1,0 +1,56 @@
+<div class="container">
+    <div class="header text-center my-4">
+        <h2>Photos Gallary</h2>
+    </div>
+    <div class="row">
+        <div class="col">
+            <input placeholder="Search title" class="form-control"
+                [(ngModel)]="searchText" (input)="applyFilters()">
+        </div>
+        <div class="col">
+            <select class="form-control" [(ngModel)]="selectedAuthor" (change)="applyFilters()">
+                <option value="">All Authors</option>
+                @for (a of authorCounts; track a) {
+                    <option [value]="a.name">{{a.name}} ({{a.count}})</option>
+                }
+            </select>
+        </div>
+        <div class="col">
+            <select class="form-control" [(ngModel)]="selectedInstitution" (change)="applyFilters()">
+                <option value="">All Institutions</option>
+                @for (i of institutionCounts; track i) {
+                    <option [value]="i.name">{{i.name}} ({{i.count}})</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div class="row mt-4">
+        @for(photo of visiblePhotos; track photo.id) {
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <div class="card-header text-truncate" title="{{photo.title}}">
+                        {{photo.title}}
+                    </div>
+                    <img [src]="photo.url" class="card-img-top" alt="{{photo.author}}'s photo">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{photo.author}} - {{photo.institution}}</h5>
+                        <a [routerLink]="['/photos', photo.id]"
+                           (click)="viewDetails(photo)" class="btn btn-primary">View</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="row mb-4">
+        <div class="col text-center">
+            @if(canLoadMore()) {
+                <button class="btn btn-link btn-secondary" (click)="loadMore()">Load More</button>
+            }
+        </div>
+    </div>
+    @if(visiblePhotos.length === 0) {
+        <div class="no-results text-center font-weight-bold h3 mt-5">
+            No photos found matching the criteria.
+        </div>
+    }
+</div>

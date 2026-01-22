@@ -1,0 +1,19 @@
+@if (photo) {
+    <div class="container mt-4">
+        <button class="btn btn-link mb-3" (click)="goBack()"> Back to Gallery</button>
+        <div class="card shadow-sm">
+            <img [src]="photo.url" class="card-img-top" [alt]="photo.title">
+            <div class="card-body">
+                <h5 class="card-title">
+                    {{ photo.title }}
+                </h5>
+                <p class="mb-2">
+                    <strong>Author:</strong> {{ photo.author }}
+                </p>
+                <p class="mb-2">
+                    <strong>Institution:</strong> {{ photo.institution }}
+                </p>
+            </div>
+        </div>
+    </div>
+}
